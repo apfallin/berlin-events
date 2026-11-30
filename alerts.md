@@ -1,24 +1,8 @@
 # Postponement / cancellation sweep
 
-Run: 2026-11-27T17:36:12.749Z | window: next 14 days | checked: 55 linked events | not checked (no link): 342
+Run: 2026-11-30T20:27:00.158Z | window: next 14 days | checked: 38 linked events | not checked (no link): 296
 
-14 alert(s) - verify each on the official page before changing data:
-
-- **2026-11-27 - Alla veneziana - Cor di Cristallo** @Gem\u00e4ldegalerie  
-  https://www.smb.museum/en/events/kulturforum/public-tours-exhibition-talks
-  - [title-not-found] event title not on its own event page (removed or renamed?)
-
-- **2026-11-27 - Around the World in 14 Films - Day 2** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
-
-- **2026-11-28 - Around the World in 14 Films - Day 3** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
-
-- **2026-11-29 - Around the World in 14 Films - Day 4** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
+10 alert(s) - verify each on the official page before changing data:
 
 - **2026-12-01 - Around the World in 14 Films - Day 6** @Several Locations  
   https://aroundtheworldin14films.de/
