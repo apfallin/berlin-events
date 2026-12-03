@@ -1,16 +1,8 @@
 # Postponement / cancellation sweep
 
-Run: 2026-11-30T20:27:00.158Z | window: next 14 days | checked: 38 linked events | not checked (no link): 296
+Run: 2026-12-03T09:18:13.694Z | window: next 14 days | checked: 36 linked events | not checked (no link): 277
 
-10 alert(s) - verify each on the official page before changing data:
-
-- **2026-12-01 - Around the World in 14 Films - Day 6** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
-
-- **2026-12-02 - Around the World in 14 Films - Day 7** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
+8 alert(s) - verify each on the official page before changing data:
 
 - **2026-12-03 - Around the World in 14 Films - Day 8** @Several Locations  
   https://aroundtheworldin14films.de/
