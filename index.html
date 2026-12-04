@@ -2214,7 +2214,7 @@ const EVENTS = [
   { date: "2026-12-17", title: "Los Baby Jaguars", venue: "Schokoladen", source: "mytrueintent" },
   { date: "2026-12-17", time: "20:00", title: "Peter & The Test Tube Babies + Kann Karate", venue: "SO36", price: "ab 40,20\u20ac", genre: "punk", description: "Christmas Soberphobia Tour 2026 - 40th anniversary of the album 'Soberphobia'. Support: Kann Karate.", source: "mytrueintent" },
   { date: "2026-12-17", title: "Die Fantastischen Vier", venue: "Uber Arena", source: "mytrueintent" },
-  { date: "2026-12-17", title: "Total", venue: "Wild At Heart", source: "mytrueintent" },
+  { date: "2026-12-17", title: "Total", venue: "Wild At Heart", description: "Record release party. Berlin alternative rock band, with guest.", link: "https://www.wildatheartberlin.de/concerts.php", source: "mytrueintent" },
   { date: "2026-12-17", title: "Lail & Lomar", venue: "Lombardo Bar", genre: "alternative, indie", source: "mytrueintent" },
   { date: "2026-12-18", title: "Northern Lite", venue: "Astra", source: "mytrueintent" },
   { date: "2026-12-18", title: "Jamin", venue: "Badehaus", source: "mytrueintent" },
@@ -6893,6 +6893,8 @@ var MB_GENRES = {
   "schaeden": "hardcore punk",
   "shaettered": "hardcore punk",
   "shiitake": "skate punk",
+  // 4 Dec 2026 (Andrea found wildatheartberlin.de/concerts.php, readable per-event listing: Total = Alternative Rock, Berlin; HOMONYM FLAG: generic name, re-verify if another "Total" appears)
+  "total": "alternative rock",
 };
 
 function inferGenre(title) {
