@@ -868,7 +868,7 @@ const EVENTS = [
   { date: "2026-12-04", title: "Shaettered / Schaeden / Shiitake", venue: "Neue Zukunft", source: "mytrueintent" },
   { date: "2026-12-04", title: "Deshurance / The IronY / Ravenpath", venue: "Slaughterhouse", source: "mytrueintent" },
   { date: "2026-12-04", title: "Soundwatch 10 - Music Film Festival Berlin - Day 6", venue: "Zeiss-Gro\u00dfplanetarium", category: "Cinema", description: "Extra festival day: 'Moving Silence' with live music.", link: "https://soundwatch.de/2026/", source: "web" },
-  { date: "2026-12-04", time: "17:00", title: "Manuals of the Present \u2013 Music from Art", venue: "Nikolaikirche", link: "https://www.berlin.museum/", source: "web" },
+  { date: "2026-12-04", time: "17:00", title: "Manuals of the Present \u2013 Music from Art", venue: "Nikolaikirche", price: "3 - 5 \u20ac", link: "https://www.berlin.museum/en/events/manuals-of-the-present-music-from-art", description: "'Nikolai-Musik am Freitag' organ series (30 min) accompanying the 'Chorus' sound-installation exhibition: sound works by visual artists (Hanne Darboven, Lyonel Feininger, Annika Kahrs) in dialogue with organ music. Curator/organist Alexander Moosbrugger with Vladimir Magalashvili.", source: "web" },
   { date: "2026-12-04", time: "19:00", title: "Missratene T\u00f6chter + Krinsch", venue: "Loge.", price: "10-15\u20ac", genre: "Electro Synth Punk", smokeFree: true, wheelchair: false, description: "Presented by Loge. Kneipenkollekitv.", source: "cryptpad" },
   { date: "2026-12-05", title: "Joy Denalane \u2013 A Joyful Christmas", venue: "Metropol", source: "mytrueintent" },
   { date: "2026-12-05", title: "CheaP TrixX", venue: "Junction Bar", source: "mytrueintent" },
@@ -4486,6 +4486,8 @@ const ARTIST_GENRES = {
   "weihnachtssingen": "Choral, Christmas",
   // 4 Dec 2026 (Andrea found the Munich Import Export release-concert page; ARTIST_GENRES series key for the hybrid reading+concert evening)
   "kein gew\u00f6hnlicher sturm": "jazz, ambient, triphop, psychedelia",
+  // 4 Dec 2026 (Andrea found the berlin.museum event page: 'Nikolai-Musik am Freitag' organ + sound-art series, cur. Alexander Moosbrugger)
+  "manuals of the present": "contemporary classical, experimental, organ",
 };
 
 // Infer a genre from the event title when the genre field is missing
