@@ -4339,7 +4339,7 @@ const EVENTS = [
   { date: "2026-12-06", title: "Around the World in 14 Films - Day 11", venue: "Several Locations", category: "Cinema", description: "21st world cinema festival (26 Nov-6 Dec) at Kino in der KulturBrauerei, Delphi Lux and Neues Off.", link: "https://aroundtheworldin14films.de/", source: "web" },
   { date: "2026-12-10", time: "19:00", title: "Raubw\u00fcrger + La Haine + Solarb\u00e4r", venue: "Rauxxxaus", price: "8 - 14 \u20ac", genre: "Hardcore, Grunge, Synth-Punk", wheelchair: true, source: "cryptpad" },
   { date: "2026-12-11", time: "19:30", title: "Hugo Hamlet", venue: "Bogen 43", price: "19 - 24 \u20ac", genre: "Dance-Pop, Piano Ballads", wheelchair: true, link: "https://bogen43.de/events/15_hugohamlet/", source: "cryptpad" },
-  { date: "2026-12-11", time: "18:00", title: "Kein Gew\u00f6hnlicher Sturm", venue: "Monarch", link: "https://www.kottimonarch.de/programm.php", source: "web" },
+  { date: "2026-12-11", time: "18:00", title: "Kein Gew\u00f6hnlicher Sturm", venue: "Monarch", link: "https://www.kottimonarch.de/programm.php", description: "Noel Riedel's release evening for 'Kein gew\u00f6hnlicher Sturm': musical reading (Igor Karbus, Anselm M\u00fcllersch\u00f6n) with Riedel's ensemble music, then the Berlin quartet Hastutabak (jazz/ambient/trip-hop/psychedelia). Doors 18:00.", source: "web" },
   { date: "2026-12-12", title: "Wintermarkt at the B.L.O. Ateliers", venue: "B.L.O. Kantine", price: "Free entry", category: "Art", link: "https://www.blo-ateliers.de/", source: "web" },
   { date: "2026-12-12", title: "Black & Queer Feminism in Berlin - guided tour", venue: "C/O Berlin", price: "Ticketed", category: "Art", description: "With Dekoloniale Stadtf\u00fchrung.", link: "https://co-berlin.org/en/program/calendar", source: "web" },
   { date: "2026-12-13", title: "Wintermarkt at the B.L.O. Ateliers", venue: "B.L.O. Kantine", price: "Free entry", category: "Art", link: "https://www.blo-ateliers.de/", source: "web" },
@@ -4484,6 +4484,8 @@ const ARTIST_GENRES = {
   "tats\u00e4chlich": "Classical, Soundtrack",
   "100 jahre stan": "Classical, Soundtrack",
   "weihnachtssingen": "Choral, Christmas",
+  // 4 Dec 2026 (Andrea found the Munich Import Export release-concert page; ARTIST_GENRES series key for the hybrid reading+concert evening)
+  "kein gew\u00f6hnlicher sturm": "jazz, ambient, triphop, psychedelia",
 };
 
 // Infer a genre from the event title when the genre field is missing
