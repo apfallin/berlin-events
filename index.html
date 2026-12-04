@@ -3720,7 +3720,7 @@ const EVENTS = [
   { date: "2026-12-18", title: "Corvus Corax", venue: "Passionskirche", source: "mytrueintent" },
   { date: "2026-12-18", title: "Echte \u00c4rzte", venue: "Kesselhaus", isCover: true, source: "mytrueintent" },
   { date: "2026-12-18", title: "DxBxSx", venue: "Neue Zukunft", genre: "punk, stoner rock", source: "mytrueintent" },
-  { date: "2026-12-18", title: "Unlimited Sonic Use - Weihnachtskonzert", venue: "Neue Zukunft", source: "mytrueintent" },
+  { date: "2026-12-18", time: "19:30", title: "Unlimited Sonic Use - Weihnachtskonzert", venue: "Neue Zukunft", genre: "doom, psych rock, stoner metal", description: "Annual USU promoter night w/ Mriodom (sax-o-doom), Gavial (fuzzed-out psychedelic garage blues) and Gaffa Ghandi (prog-heavy stoner metal).", link: "https://www.eventbrite.de/e/usu-pres-weihnachtskonzert-w-mriodom-gaffa-ghandi-gavial-tickets-2003707486029", source: "mytrueintent" },
   { date: "2026-12-18", title: "GEILE LEUDE WEIHNACHTSFREUDE", venue: "Schokoladen", source: "mytrueintent" },
   { date: "2026-12-18", time: "19:00", title: "Big Shit Posse", venue: "Little Stage", price: "Donation", description: "Peppi Guggenheim Exil Musikprogramm.", link: "https://mobilize.berlin/events/1ed3e263-cb97-43d9-b62a-81f01ab41efe", source: "mobilize" },
   { date: "2026-12-19", title: "Shadmehr Aghili", venue: "Uber Eats Music Hall", source: "mytrueintent" },
@@ -6895,6 +6895,10 @@ var MB_GENRES = {
   "shiitake": "skate punk",
   // 4 Dec 2026 (Andrea found wildatheartberlin.de/concerts.php, readable per-event listing: Total = Alternative Rock, Berlin; HOMONYM FLAG: generic name, re-verify if another "Total" appears)
   "total": "alternative rock",
+  // 4 Dec 2026 (Andrea found the Eventbrite page of the USU Weihnachtskonzert: acts identified, row-level genre set; keys added for the three acts)
+  "mriodom": "doom, saxophone",
+  "gavial": "psych rock, garage blues, desert rock",
+  "gaffa ghandi": "stoner metal, prog rock",
 };
 
 function inferGenre(title) {
