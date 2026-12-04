@@ -874,7 +874,7 @@ const EVENTS = [
   { date: "2026-12-05", title: "CheaP TrixX", venue: "Junction Bar", source: "mytrueintent" },
   { date: "2026-12-05", title: "Berlin Grindfest 2026", venue: "Orwohaus", source: "mytrueintent" },
   { date: "2026-12-05", title: "The Magic Touch feat. The Floorettes", venue: "Schokoladen", source: "mytrueintent" },
-  { date: "2026-12-05", title: "Shutdown", venue: "Waschhaus Potsdam", source: "mytrueintent" },
+  { date: "2026-12-05", time: "19:00", title: "Shutdown", venue: "Waschhaus Potsdam", price: "ab 12 \u20ac", link: "https://www.waschhaus.de/veranstaltungen/shutdown-05-12-2026", description: "New 1-day hip-hop festival format, two stages (Saal + Klub): established Potsdam Deutschrap acts and newcomers. Doors 18:00. Shutdown ticket = free entry to the afterparty 'Juicy Rap & Melodies'.", source: "mytrueintent" },
   { date: "2026-12-05", time: "19:00", title: "Schwindel + Tribes Of The City", venue: "Loge.", price: "10-15\u20ac", genre: "PostHardcore Punk", smokeFree: true, wheelchair: false, description: "Presented by Loge. Kneipenkollekitv.", source: "cryptpad" },
   { date: "2026-12-05", time: "20:00", title: "Verschleisz + Gnatz + Pornscars", venue: "Sama32", price: "Donation", genre: "Punkrock", smokeFree: false, wheelchair: true, description: "Presented by 131.2 Punkrock Crew Berlin.", source: "cryptpad" },
   { date: "2026-12-05", time: "19:00", title: "Dukes + Bonsai Kitten", venue: "Clash", price: "VVK 18,47 \u20ac / AK 20,- \u20ac", genre: "Hard Rock, Metal", smokeFree: false, wheelchair: false, description: "Presented by Kreuzburg Music.", source: "cryptpad" },
@@ -6884,6 +6884,8 @@ var MB_GENRES = {
   "ano malie x the yurrs": "alternative rock, indie rock",
   "paul van dyk": "trance, electronic",
   "schlagerchampions": "schlager, pop",
+  // 4 Dec 2026 (Shutdown 5.12 Waschhaus: official page = new 1-day hip-hop festival format, Potsdam Deutschrap acts; homonym flag if another "Shutdown" appears)
+  "shutdown": "hip hop, deutschrap",
 };
 
 function inferGenre(title) {
@@ -7051,7 +7053,7 @@ const S = {
 };
 const today = new Date().toISOString().slice(0, 10);
 const $ = (id) => document.getElementById(id);
-const LAST_UPDATED = "3 December 2026";
+const LAST_UPDATED = "4 December 2026";
 // Localized display of the date above (the const itself stays English "D Month YYYY" - weekly automation rule).
 // German "22. Oktober 2026", Italian "22 ottobre 2026"; any other language and parse failures fall back to the const.
 const UPD_MONTHS = {
