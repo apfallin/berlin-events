@@ -1,12 +1,8 @@
 # Postponement / cancellation sweep
 
-Run: 2026-12-03T09:18:13.694Z | window: next 14 days | checked: 36 linked events | not checked (no link): 277
+Run: 2026-12-04T16:14:07.767Z | window: next 14 days | checked: 40 linked events | not checked (no link): 299
 
-8 alert(s) - verify each on the official page before changing data:
-
-- **2026-12-03 - Around the World in 14 Films - Day 8** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
+7 alert(s) - verify each on the official page before changing data:
 
 - **2026-12-04 - Android Empire + Voltron + Treedeon + Schw\u00e4rze** @Neue Zukunft  
   https://tixforgigs.com/event/77727
