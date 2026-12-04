@@ -2064,7 +2064,7 @@ const EVENTS = [
   { date: "2026-12-06", title: "MCND", venue: "Hole44", source: "mytrueintent" },
   { date: "2026-12-06", title: "Artemas / Henry Morris / Ella Boh", venue: "Huxleys", source: "mytrueintent" },
   { date: "2026-12-06", title: "Seb Lowe", venue: "Kantine Berghain", source: "mytrueintent" },
-  { date: "2026-12-06", title: "Viko / Penglord", venue: "Kesselhaus", source: "mytrueintent" },
+  { date: "2026-12-06", time: "20:00", title: "Viko / Penglord", venue: "Modus", price: "37,30 \u20ac", genre: "hip hop, indie", description: "Aquarium on tour 2026: venue moved from Kesselhaus to Modus (sold out). viko sings/raps over penglord's dreamy synths, bass and guitars.", link: "https://landstreicher-konzerte.de/konzerte/viko-penglord-b-26-2", source: "mytrueintent" },
   { date: "2026-12-06", title: "Senta - Das Mitmach-Popkonzert f\u00fcr die ganze Familie - 16 Uhr", venue: "Lido", source: "mytrueintent" },
   { date: "2026-12-06", title: "ONE VIOLIN ORCHESTRA - Christmas Concert", venue: "Lindenpark Potsdam",  genre: "classical", source: "mytrueintent" },
   { date: "2026-12-06", title: "Schattenformat", venue: "Mikropol", source: "mytrueintent" },
@@ -4661,6 +4661,7 @@ var MB_GENRES = {
   "catch your breath": "nu metal",
   "cf98": "pop punk, skate punk",
   "chapo102": "hip hop",
+  // 5 Dec 2026 legacy audit (bandup.de: Berlin musician, Indie-Pop, VIELZULANGGEWARTETTOUR at Lark 5.12 - confirmed)
   "charlotte kudella": "indie pop",
   "charlotte plank": "drum and bass, electropop, pop",
   "charlotte wessels": "symphonic metal, pop rock, progressive metal",
@@ -4898,6 +4899,7 @@ var MB_GENRES = {
   "happy mondays": "alternative dance, post-punk, madchester",
   "harmful": "alternative rock, noise rock, rock",
   "harry styles": "pop, rock, soft rock",
+  // 5 Dec 2026 legacy audit (badehaus-berlin.com listing tags Harthof "Indie, Rock"; punk kept as primary - Berlin punk band, revival show 5.12)
   "harthof": "punk, punk rock, rock",
   "hasenscheisse": "comedy, folk rock",
   "hatebreed": "beatdown hardcore, metalcore, groove metal",
@@ -5311,6 +5313,7 @@ var MB_GENRES = {
   "schneider tm": "electronic, indietronica, experimental",
   "schrotthagen": "cinematic techno, electronic",
   "sean pratt": "folk, americana",
+  // 5 Dec 2026 legacy audit (sheef.de official: "Garagen-Punkrock aus Berlin", Supamolly 5.12 - confirmed)
   "sheef": "punk rock, garage punk",
   "simon berz": "experimental, avant-garde",
   "skaist\u0117 dik\u0161aityt\u0117": "classical, chamber music",
@@ -5521,6 +5524,7 @@ var MB_GENRES = {
   "tyla yaweh": "hip hop, pop rap, trap",
   "t\u00f5 y\u00f5": "garage rock, psychedelic rock, rock",
   "u.d.o.": "pop",
+  // 5 Dec 2026 legacy audit (udobutter.de official: "die fuenfte Welle SKA", Udo Butter & Das Team at SO36 5.12 - confirmed)
   "udo butter": "ska",
   "ugly kid joe": "hard rock, glam metal",
   "uk subs": "punk",
@@ -5638,6 +5642,7 @@ var MB_GENRES = {
   "blanco white": "alternative rock, folk",
   "bleib modern": "alternative rock, rock",
   "blitzeinbruch": "alternative rock",
+  // 5 Dec 2026 legacy audit (berlin.de tickets/hiphop + max-schmeling-halle.de: BLOK3 Live Europe arena tour - hip hop confirmed)
   "blok3": "hip hop",
   "blumes": "jazz",
   "blvth": "electronic, alternative rock",
@@ -5709,7 +5714,8 @@ var MB_GENRES = {
   "david mccredie": "folk",
   "davina michelle": "pop",
   "dead fink": "alternative rock, rock",
-  "dead phoenix": "metal",
+  // 5 Dec 2026 legacy audit (hole-berlin.de: Berliner Metalcore-Band, Jahresabschluss-Show Kulturhaus Insel 5.12; refined "metal" to metalcore)
+  "dead phoenix": "metalcore",
   "death by horse": "alternative rock, rock",
   "death party": "alternative rock",
   "deine cousine": "pop, rock",
@@ -5818,7 +5824,8 @@ var MB_GENRES = {
   "gauchito club": "latin",
   "generation exit": "rock, alternative rock",
   "get well soon": "alternative rock",
-  "ghost moon echo": "pop",
+  // 5 Dec 2026 legacy audit (ghostmoonecho.com official: "classic indie-guitar band", Wild At Heart 9.12 - old "pop" refined)
+  "ghost moon echo": "indie rock",
   "g\u00f6khan t\u00fcrkmen": "pop, dance",
   "giovanni zarrella": "pop",
   "glueboys": "reggae, hip hop",
@@ -5888,7 +5895,8 @@ var MB_GENRES = {
   "jamin": "hip hop",
   "jared benjamin": "pop",
   "jarfaiter": "hip hop",
-  "jas": "electronic, pop",
+  // 5 Dec 2026 legacy audit (berlin.de pop-rock category, So Schoen Verloren Tour Kesselhaus 8.12 - electronic dropped, pop kept)
+  "jas": "pop",
   "jaschu": "alternative rock",
   "jassin": "hip hop",
   "jawdropped": "alternative rock",
@@ -5916,6 +5924,7 @@ var MB_GENRES = {
   "jules ahoi": "pop, alternative rock",
   "jules reidy": "classical, alternative rock",
   "julia effekt": "alternative rock",
+  // 5 Dec 2026 legacy audit (visitberlin.de: Rosarote Mauer Tour, ehrliche Texte + Pop-Energie, Columbia Theater 6.12 - confirmed)
   "julia meladin": "pop",
   "julia wolf": "alternative rock",
   "julian sommer": "dance",
@@ -5952,6 +5961,7 @@ var MB_GENRES = {
   "kristin von der goltz; keren motseri & joseph puglia; tamara stefanovich & nenad lescan": "classical",
   "kristofer svensson": "classical",
   "kupfergold": "pop",
+  // 5 Dec 2026 legacy audit (kuult.eu official: Polaroid Tour, Frannz Club 6.12 - German pop band, confirmed)
   "kuult": "pop",
   "kyles tolone": "rock, alternative rock",
   "la fonte musica & michele pasotti; roberta mameli & le concert de l'hostel dieu": "classical",
@@ -6122,7 +6132,8 @@ var MB_GENRES = {
   "paula hartmann": "pop",
   "paulk": "hip hop",
   "paulwetz": "pop, alternative rock",
-  "penglord": "electronic, hip hop",
+  // 5 Dec 2026 legacy audit (landstreicher: penglord production, dreamy synths/deep bass/distorted guitars - confirmed)
+  "penglord": "electronic, hip hop, indie",
   "personal trainer": "indie pop",
   "philharmonie orchester london; kosmos & orchester; one violin orchestra": "classical",
   "picture this": "pop",
@@ -6181,7 +6192,8 @@ var MB_GENRES = {
   "sego": "african",
   "selene": "pop, hip hop",
   "sempf": "alternative rock",
-  "senta": "r&b",
+  // 5 Dec 2026 legacy audit (berlin.de: Mitmach-Popkonzert for the whole family, kids/family pop show - old "r&b" was wrong; same touring show also Waschhaus 4.11.27 + Columbia Theater 12.12.27)
+  "senta": "pop, children's music",
   "serpentin": "pop",
   "setyoursails": "metal",
   "seven blood": "metal",
@@ -6243,7 +6255,6 @@ var MB_GENRES = {
   "telquist": "indie pop",
   "testament": "thrash metal, metal",
   "tex brasket": "rock",
-  "the act": "alternative rock",
   "the blue velvets": "rockabilly",
   "the butlers": "rock, r&b",
   "the clockworks": "rock",
@@ -6314,7 +6325,8 @@ var MB_GENRES = {
   "v\u00f6lkerball": "rock",
   "vianova": "rock",
   "victoryland": "rock",
-  "viko": "metal, rock",
+  // 5 Dec 2026 legacy audit (landstreicher-konzerte.de + berlin.de hiphop category: viko sings/raps over penglord's synths - old "metal, rock" was WRONG)
+  "viko": "hip hop, indie",
   "vogelfrey": "rock, pop",
   "von grambusch": "pop, alternative rock",
   "voodoo j\u00fcrgens": "pop",
@@ -6411,7 +6423,8 @@ var MB_GENRES = {
   "mortimer": "reggae",
   "the dark tenor": "metal",
   "die wallerts \u2013 humppa weihnachtszirkus": "folk",
-  "stiehler": "singer-songwriter",
+  // 5 Dec 2026 legacy audit (berlin.de jazz category + heimathafen-neukoelln.de: Duo Stiehler/Lucaciu, Leipzig players w/ Clueso, Max Prosa, Daniel Hope - chanson/songwriter Christmas concert)
+  "stiehler": "chanson, singer-songwriter",
   "doc horn": "blues",
   "x-mas party": "rockabilly",
   "hands label night berlin 2027": "electronic",
