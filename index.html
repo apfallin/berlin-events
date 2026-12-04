@@ -3889,7 +3889,7 @@ const EVENTS = [
   { date: "2026-12-06", title: "Shabjdeed & Al Nather", venue: "Astra", source: "mytrueintent" },
   { date: "2026-12-06", title: "Lowswing All Stars", venue: "Prachtwerk", source: "mytrueintent" },
   { date: "2026-12-06", time: "19:30", title: "Boo Centraal", venue: "Gibney's/The Other Room", price: "Donation", genre: "art-rock, christmas music", smokeFree: true, source: "cryptpad" },
-  { date: "2026-12-08", title: "Desinteresse / Crush of Souls", venue: "Kantine am Berghain", source: "mytrueintent" },
+  { date: "2026-12-08", time: "20:00", title: "Desinteresse / Crush of Souls", venue: "Kantine am Berghain", price: "23,50 \u20ac", genre: "coldwave, post-punk", description: "Berghain Kantine: Desinteresse is a Dutch coldwave act; Crush of Souls is Charles Rowell (Crocodiles). Doors 19:00.", link: "https://www.berghain.berlin/en/events/82788/", source: "mytrueintent" },
   { date: "2026-12-08", title: "LIIEK / PIGEONS", venue: "Modus", source: "mytrueintent" },
   { date: "2026-12-14", title: "Daniel Blumberg / Gibrana Cervantes & Geraldo Salas", venue: "Volksb\u00fchne", source: "mytrueintent" },
   { date: "2026-12-23", title: "Oxo 86 - Weihnachten mit der Familie", venue: "S-Arena Bernau", source: "mytrueintent" },
@@ -4498,11 +4498,13 @@ var MB_GENRES = {
   "100 kilo herz": "punk, rock",
   "100000 tonnen kruppstahl": "doom metal, grindcore, hardcore punk",
   "1000mods": "psychedelic, stoner rock, desert rock",
-  "17 hippies": "folk, pop",
+  // 5 Dec 2026 legacy audit (17hippies.de + Wikipedia: Berlin band, world styles + rock on acoustic instruments - "pop" refined)
+  "17 hippies": "folk, world music",
   "1986zig": "pop",
   "2lade": "hip hop, trap",
   "7ebra": "indie pop, indie rock, lo-fi",
   "8lanco": "hip hop, pop rap",
+  // 5 Dec 2026 legacy audit (Wikipedia: reggae, Latin, rock, hip hop in minimalist folk style - confirmed)
   "5'nizza": "folk rock, reggae, rap",
   "a day to remember": "metalcore, pop punk",
   "adeolu": "experimental, ambient, contemporary jazz",
@@ -4513,7 +4515,8 @@ var MB_GENRES = {
   "a7s": "vocal house",
   "abigail lapell": "folk, singer-songwriter",
   "abul mogard": "experimental, ambient, drone",
-  "accept": "heavy metal, metal, power metal",
+  // 5 Dec 2026 legacy audit (Wikipedia: German heavy metal band from Solingen - "power metal" tag unsourced, dropped)
+  "accept": "heavy metal, metal",
   "acht eimer h\u00fchnerherzen": "punk",
   "acid pauli": "afro house, ambient, breakbeat",
   "acres": "post-hardcore",
@@ -4533,6 +4536,7 @@ var MB_GENRES = {
   "alceu valenca": "mpb, pop, singer-songwriter",
   "alela diane": "indie folk, psychedelic folk, americana",
   "alex henry foster": "rock",
+  // 5 Dec 2026 legacy audit (press: German singer-songwriter ("Gold von Morgen") - pop confirmed)
   "alexa feser": "pop",
   "alexandra capitanescu": "pop, rock",
   "alin coen": "folk, indie folk, indie pop",
@@ -4557,6 +4561,7 @@ var MB_GENRES = {
   "angelika express": "power pop",
   "angine de poitrine": "math rock, experimental rock, progressive rock",
   "ang\u00e9le": "pop",
+  // 5 Dec 2026 legacy audit (ankorofficial.com: alternative metal band from Catalonia - confirmed)
   "ankor": "alternative metal, metal, metalcore",
   "anna von hausswolff": "neoclassical dark wave, drone, art pop",
   "anna-maria zimmermann": "schlager",
@@ -4568,13 +4573,16 @@ var MB_GENRES = {
   "archive": "alternative rock, electronic, trip hop",
   "archspire": "technical death metal, death metal",
   "arlo parks": "r&b, alternative pop, alternative r&b",
-  "artemas": "alternative pop, dark electro, pop",
+  // 5 Dec 2026 legacy audit (Wikipedia: English singer-songwriter, dark/alt pop - "dark electro" unsourced, dropped)
+  "artemas": "alternative pop, dark pop",
   "asenblut": "pagan metal, melodic death metal",
   "ash": "britpop, alternative rock, indie rock",
   "audrey chen&nick klein": "experimental, rock",
   "audrey horne": "alternative rock, hard rock",
+  // 5 Dec 2026 legacy audit (de.wikipedia: Albanian-German rapper - hip hop/pop rap confirmed)
   "azet": "hip hop, pop rap",
   "azymuth": "jazz, jazz fusion, jazz-funk",
+  // 5 Dec 2026 legacy audit (de.wikipedia: Aggro Berlin rapper - confirmed)
   "b-tight": "hip hop",
   "b\u00e1ra g\u00edslad\u00f3ttir": "contemporary classical, experimental",
   "bambi mercury": "electronic, pop, club",
@@ -4582,18 +4590,22 @@ var MB_GENRES = {
   "baby lasagna": "rock, pop punk, singer-songwriter",
   "badm\u00f3mzjay": "hip hop, pop rap, trap",
   "band of horses": "indie rock, indie folk, americana",
+  // 5 Dec 2026 legacy audit (Wikipedia: Koelschrock band around Wolfgang Niedecken - confirmed)
   "bap": "rock, liedermacher",
   "barrens": "post-rock",
   "basement": "dance, electronic, house",
   "bausa": "hip hop, cloud rap, trap",
+  // 5 Dec 2026 legacy audit (Wikipedia/press: lo-fi indie pop, bedroom pop - confirmed)
   "beabadoobee": "indie pop, indie rock, bedroom pop",
   "beach bunny": "indie pop, pop rock",
-  "beaks": "grunge, post-punk, rock",
+  // 5 Dec 2026 legacy audit (Powerline Agency + Metal Magazine: Anna Francesca (Vienna), experimental post-punk - "grunge, rock" unsourced, dropped)
+  "beaks": "experimental, post-punk",
   "beardyman": "beatboxing, hip hop",
   "beast in black": "power metal, heavy metal, metal",
   "beatrice egli": "pop, schlager",
   "behemoth": "black metal, blackened death metal, death metal",
-  "belcea quartet": "string quartet",
+  // 5 Dec 2026 legacy audit (belceaquartet.com + Wikipedia: classical string quartet - refined to the site vocabulary)
+  "belcea quartet": "classical, chamber music",
   "bella poarch": "pop",
   "ben folds": "piano rock, alternative rock, indie rock",
   "bernd begemann": "rock",
@@ -4620,6 +4632,7 @@ var MB_GENRES = {
   "bleood": "rage, underground hip hop, digicore",
   "blink-182": "pop punk, punk rock, alternative rock",
   "bloc party": "indie rock, alternative rock, post-punk revival",
+  // 5 Dec 2026 legacy audit (Wikipedia: alternative/indie rock with grunge - confirmed)
   "blondshell": "indie rock, grunge, alternative rock",
   "blood red shoes": "garage rock, indie rock, alternative rock",
   "blood&sun": "dark folk, doom",
@@ -4627,11 +4640,13 @@ var MB_GENRES = {
   "bluthund": "rap metal",
   "bojan": "hip hop",
   "bombus": "heavy metal",
+  // 5 Dec 2026 legacy audit (de.wikipedia: 187 Strassenbande founder, German hip hop - confirmed)
   "bonez mc": "hip hop, gangsta rap, pop rap",
   "bonobo": "downtempo, trip hop, electronic",
   "boogie belgique": "electro swing, downtempo",
   "boondawg": "hip hop, trap",
   "booze": "punk",
+  // 5 Dec 2026 legacy audit (Wikipedia + privatclub listing: rock'n'roll/rockabilly band since 1985 - confirmed)
   "boppin' b": "rock and roll, rockabilly",
   "boris": "drone, doom metal, sludge metal",
   "boy harsher": "coldwave, drone, ebm",
@@ -4646,7 +4661,8 @@ var MB_GENRES = {
   "burnout ostwest": "punk",
   "bury tomorrow": "metalcore, melodic metalcore",
   "c.o.f.f.i.n.": "punk, skate punk",
-  "crush of souls": "industrial, ebm, post-punk",
+  // 5 Dec 2026 legacy audit (berghain.berlin event page: Desinteresse = Dutch coldwave act; Crush of Souls = Charles Rowell (Crocodiles), no genre stated on the page - old "industrial, ebm" unverifiable, key deleted per rule, row genre set from the headliner's official description)
+  "desinteresse": "coldwave, post-punk",
   "caf\u00e9 del mundo": "flamenco",
   "cage fight": "metalcore, crossover thrash, hardcore punk",
   "cage the elephant": "alternative rock, indie rock, garage rock",
@@ -4660,6 +4676,7 @@ var MB_GENRES = {
   "cascada": "eurodance, dance-pop, euro house",
   "catch your breath": "nu metal",
   "cf98": "pop punk, skate punk",
+  // 5 Dec 2026 legacy audit (RadioMonster/Deezer: German rapper from Leer - confirmed)
   "chapo102": "hip hop",
   // 5 Dec 2026 legacy audit (bandup.de: Berlin musician, Indie-Pop, VIELZULANGGEWARTETTOUR at Lark 5.12 - confirmed)
   "charlotte kudella": "indie pop",
