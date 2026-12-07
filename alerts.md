@@ -1,32 +1,12 @@
 # Postponement / cancellation sweep
 
-Run: 2026-12-04T16:14:07.767Z | window: next 14 days | checked: 40 linked events | not checked (no link): 299
+Run: 2026-12-07T20:55:56.385Z | window: next 14 days | checked: 30 linked events | not checked (no link): 235
 
-7 alert(s) - verify each on the official page before changing data:
+2 alert(s) - verify each on the official page before changing data:
 
-- **2026-12-04 - Android Empire + Voltron + Treedeon + Schw\u00e4rze** @Neue Zukunft  
-  https://tixforgigs.com/event/77727
-  - [keyword: canceled] tion":0,"agerestrictionvisible":true,"endsatvisible":false,"canceled":false,"imageurl":"https://img.tixforgigs.com/scaledimage.aspx?src=%7e%2fupload
-
-- **2026-12-04 - Around the World in 14 Films - Day 9** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
-
-- **2026-12-05 - Lubomyr Melnyk** @Colosseum  
-  https://www.visitberlin.de/en/event/lubomyr-melnyk
+- **2026-12-08 - Desinteresse / Crush of Souls** @Kantine am Berghain  
+  https://www.berghain.berlin/en/events/82788/
   - [title-not-found] event title not on its own event page (removed or renamed?)
-
-- **2026-12-05 - Around the World in 14 Films - Day 10** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
-
-- **2026-12-06 - olsvang\u00e6r + miszo** @Bogen 43  
-  https://bogen43.de/events/14_listeningsession4/
-  - [title-not-found] event title not on its own event page (removed or renamed?)
-
-- **2026-12-06 - Around the World in 14 Films - Day 11** @Several Locations  
-  https://aroundtheworldin14films.de/
-  - [fetch-error] fetch failed
 
 - **2026-12-11 - Live Rock Karaoke mit BarFly** @Little Stage  
   https://mobilize.berlin/events/41e01ec0-73a2-4a4b-8c98-d18bf0c16abd
