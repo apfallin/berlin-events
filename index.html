@@ -889,7 +889,7 @@ const EVENTS = [
   { date: "2026-12-11", time: "21:00", title: "duesenjaeger + Tremors", venue: "Kastanienkeller", price: "10-15\u20ac", genre: "Punk", source: "cryptpad" },
   { date: "2026-12-11", time: "19:30", title: "Dakil Berlin Friends + Sam & The Band", venue: "ART Stalker", price: "15\u20ac", smokeFree: true, wheelchair: true, source: "cryptpad" },
   { date: "2026-12-11", title: "Unhuman & Petra Flurr / Martyrmachine / Tomo in der M\u00fchlen", venue: "Urban Spree", source: "mytrueintent" },
-  { date: "2026-12-11", time: "19:00", title: "Bluten", venue: "Loge.", price: "10-15\u20ac", genre: "Postpunk", smokeFree: true, wheelchair: false, description: "Presented by Loge. Kneipenkollekitv. With support tba.", source: "cryptpad" },
+  { date: "2026-12-11", time: "19:00", title: "Bluten / Menstruationsmassaker", venue: "Loge.", price: "12\u20ac", genre: "punk, post-punk", smokeFree: true, wheelchair: false, link: "https://www.loge-berlin.org/event-details/bluten-support", description: "BLUTEN (DIY Punk / Leipzig) + MENSTRUATIONSMASSAKER (PostPunk / Berlin). 19:00-22:00, Tickets 12 Euro + 0,30 Euro fee.", source: "cryptpad" },
   { date: "2026-12-12", time: "19:00", title: "Block1 Act (9)", venue: "BLOCK1", price: "15\u20ac door", genre: "Industrial, Experimental, Noise", source: "cryptpad" },
   { date: "2026-12-12", time: "19:00", title: "DOGDAZE + H.Birdbath", venue: "Revolte-Bar", price: "Donation", genre: "Post-Punk, Shoegaze, Alt-Folk", source: "cryptpad" },
   { date: "2026-12-12", time: "", title: "Die Wilde Jagd", venue: "Neue Zukunft", price: "", genre: "krautrock, kosmische, art rock", description: "With special guest: Love Songs. Presented by Crunch Tapes and Positive Transmitter.", smokeFree: false, wheelchair: false, source: "cryptpad" },
@@ -4105,7 +4105,6 @@ const EVENTS = [
   { date: "2026-12-11", time: "20:00", title: "Live Rock Karaoke mit BarFly", venue: "Little Stage", price: "Free entry (donation)", isCover: true, description: "Live-band karaoke night: the band BarFly accompanies you on rock anthems, grunge classics and alternative rock. Pick a song, grab the mic - no playback. Free entry, donation for the band.", link: "https://mobilize.berlin/events/41e01ec0-73a2-4a4b-8c98-d18bf0c16abd", source: "mobilize" },
   { date: "2026-12-11", title: "TNF47", venue: "Badehaus", source: "mytrueintent" },
   { date: "2026-12-11", title: "Funkverband", venue: "Junction Bar", source: "mytrueintent" },
-  { date: "2026-12-11", title: "Bluten / tba", venue: "Loge", source: "mytrueintent" },
   { date: "2026-12-11", title: "Midnight Prey / Ritvs", venue: "Neue Zukunft", source: "mytrueintent" },
   { date: "2026-12-11", title: "Virus / Turbine Stollprona / Goshawk", venue: "Neue Zukunft", source: "mytrueintent" },
   { date: "2026-12-11", title: "Lemur", venue: "Slaughterhouse", source: "mytrueintent" },
@@ -4576,6 +4575,7 @@ const normTitle = (t) =>
   (t || "")
     .toLowerCase()
     .replace(/^.*?\b(presents|prsnts|pr\u00e4sentiert|presentiert)\b\s*:?\s*/, "")
+    .replace(/\s*[-\/+&]\s*t\.?\s*b\.?\s*a\.?\s*$/i, "")
     .replace(/[^a-z0-9]+/g, "");
 
 // Curated genres for well-known artists/festivals without a genre field
@@ -6186,7 +6186,7 @@ var MB_GENRES = {
   "melanie baker": "alternative rock",
   "meller": "dance",
   "melrose avenue": "alternative rock",
-  "menstruationsmassaker": "alternative rock",
+  "menstruationsmassaker": "post-punk", // 11 Dec 2026 legacy audit (loge-berlin.org official 11.12 bill: PostPunk / Berlin; was "alternative rock")
   "merikan": "dance",
   "mgna crrrta": "dance",
   "m\u00e4dchenname mademann": "alternative rock",
@@ -6970,7 +6970,7 @@ var MB_GENRES = {
   "william arcuri": "pop, classical crossover",
   "tnf47": "hip hop, trap",
   "funkverband": "funk, soul",
-  "bluten": "punk",
+  "bluten": "punk", // 11 Dec 2026 legacy audit (loge-berlin.org official: DIY Punk / Leipzig - confirmed)
   "midnight prey": "heavy metal, speed metal",
   "ritvs": "heavy metal",
   "turbine stollprona": "noise rock, post-rock",
@@ -7239,7 +7239,7 @@ const S = {
 };
 const today = new Date().toISOString().slice(0, 10);
 const $ = (id) => document.getElementById(id);
-const LAST_UPDATED = "10 December 2026";
+const LAST_UPDATED = "11 December 2026";
 // Localized display of the date above (the const itself stays English "D Month YYYY" - weekly automation rule).
 // German "22. Oktober 2026", Italian "22 ottobre 2026"; any other language and parse failures fall back to the const.
 const UPD_MONTHS = {
