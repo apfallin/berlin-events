@@ -1,6 +1,6 @@
 # Postponement / cancellation sweep
 
-Run: 2026-12-18T14:12:13.636Z | window: next 14 days | checked: 25 linked events | not checked (no link): 107
+Run: 2026-12-21T17:01:33.515Z | window: next 14 days | checked: 12 linked events | not checked (no link): 64
 
 4 alert(s) - verify each on the official page before changing data:
 
