@@ -734,7 +734,7 @@ const EVENTS = [
   { date: "2026-10-08", time: "19:00", title: "Im Anschluss pr\u00e4sentiert: Dosenstolz (feat. Tancred) + Mangel + Constant Disappointment", venue: "Neue Zukunft (Garage)", price: "9-14 \u20ac", genre: "Deutschpunk, D-Beat, Grunge", smokeFree: true, wheelchair: true, source: "cryptpad" },
   { date: "2026-10-08", time: "19:00", title: "Like Beef & Husbandry release party | Like Beef + Husbandry + Efka Mott", venue: "OGH", price: "Donation based", genre: "", smokeFree: false, wheelchair: false, source: "cryptpad" },
   { date: "2026-10-08", time: "20:00", title: "PUNX FOR PALESTINE: Gnoj + Darwins Rache + Radio Magallanes", venue: "K(F)", price: "Donations", genre: "PostPunk, Grindcore, Hardcore", smokeFree: false, wheelchair: true, source: "cryptpad" },
-  { date: "2026-10-09", time: "20:00", title: "BOWIE 10 - A Live Band Battle to honor David Bowie (9 Bands, charity event)", venue: "Roadrunner's", price: "19,65\u20ac", genre: "", smokeFree: false, wheelchair: true, source: "cryptpad" },
+  { date: "2026-10-09", time: "20:00", title: "BOWIE 10 - A Live Band Battle to honor David Bowie (9 Bands, charity event)", venue: "Roadrunners", price: "19,65\u20ac", genre: "", smokeFree: false, wheelchair: true, source: "cryptpad" },
   { date: "2026-10-09", time: "19:00", title: "Mental Riot Festival presents: Tremore + Bomb Out + Thats Why I Left + Update.Enter", venue: "Loge.", price: "15\u20ac", genre: "Hardcore Punk", smokeFree: true, wheelchair: false, source: "cryptpad" },
   { date: "2026-10-09", time: "19:00", title: "See You Soon Shows presents: Inertials + Sininen + yonder", venue: "OGH", price: "donation", genre: "screamo", smokeFree: false, wheelchair: false, source: "cryptpad" },
   { date: "2026-10-09", time: "19:00", title: "MMM Event presents: Elias O. Graversen + Aleksi Oksanen + WAP Duality + Nicoline Aspvik + Roxana Ardeleanu", venue: "KAOS Berlin", price: "12/15 \u20ac", genre: "Alternative, Visual Art", smokeFree: true, wheelchair: true, source: "cryptpad" },
@@ -966,7 +966,7 @@ const EVENTS = [
   { date: "2027-02-05", title: "Hobby Horse / Bending Backwards / Monoslug / Crushing", venue: "Neue Zukunft", source: "mytrueintent" },
   { date: "2027-02-06", title: "Ghost Cop / Dream Council / Shadow Play", venue: "Kastanienkeller", source: "mytrueintent" },
   { date: "2027-02-07", title: "Todd Kessler", venue: "Kulturhaus Insel", source: "mytrueintent" },
-  { date: "2027-02-07", time: "19:00", title: "brighter agency presents: Will Samson", venue: "UFA Fabrik", price: "", genre: "folk, electronic, ambient", smokeFree: false, wheelchair: false, source: "cryptpad" },
+  { date: "2027-02-07", time: "19:00", title: "brighter agency presents: Will Samson", venue: "ufaFabrik", price: "", genre: "folk, electronic, ambient", smokeFree: false, wheelchair: false, source: "cryptpad" },
   { date: "2027-02-08", title: "Mahler Chamber Orchestra + Alina Ibragimova", venue: "Philharmonie", genre: "classical", source: "mytrueintent" },
   { date: "2027-02-10", title: "Nocturnal Effigy / Erythrite Throne / Sceptre Of The Fading Down", venue: "tba", source: "mytrueintent" },
   { date: "2027-02-10", time: "19:00", title: "BeyondBooking presents: Bande \u00c1 Part", venue: "Kantine am Berghain", price: "19,80 \u20ac", genre: "post-punk", smokeFree: true, wheelchair: true, description: "Ramp available.", source: "cryptpad" },
@@ -7727,7 +7727,7 @@ const VENUE_LINKS = {
   "WestGermany": "https://westgermany.eu/",
   "West Germany": "https://westgermany.eu/",
   "West Germany, Kreuzberg": "https://westgermany.eu/",
-  "UFA Fabrik": "https://ufafabrik.de/en",
+  "ufaFabrik": "https://ufafabrik.de/en", // 28 Dec 2026: duplicate entry "UFA Fabrik" removed (link moved here; canonical = official brand spelling ufafabrik.de)
   "Anagram Space": "https://anagramspace.com/berlin-store/",
   "Trxxxxr": "https://ra.co/clubs/46764",
   "Trxxxer": "https://ra.co/clubs/46764",
@@ -7739,8 +7739,7 @@ const VENUE_LINKS = {
   "Rockhaus Berlin": "https://drugstore-berlin.de/",
   "Rough Trade": "https://www.roughtrade.com/en-de/stores/berlin",
   "Rough Trade Berlin": "https://www.roughtrade.com/en-de/stores/berlin",
-  "Roadrunner's": "http://www.roadrunners-paradise.de/",
-  "Roadrunners": "http://www.roadrunners-paradise.de/",
+  "Roadrunners": "http://www.roadrunners-paradise.de/", // 28 Dec 2026: duplicate entry "Roadrunner's" removed (same venue, same site; canonical = Roadrunners)
   "Richten25": "https://richten25.de/",
   "Revolte-Bar": "https://www.livegigs.de/venues/berlin-revolte-bar",
   "RedRum Artbar": "https://redrum-art-bar.wheree.com/",
@@ -8119,7 +8118,6 @@ const VENUES = {
   "Sowieso": ["Weisestr. 24, 12049 Berlin", "Neuk\u00f6lln"],
   "Cafe Lutetia": ["J\u00fcdenstr. 10, 13597 Berlin", "Spandau"],
   "Musikbrauerei": ["Greifswalder Str. 23A, 10405 Berlin", "Prenzlauer Berg"],
-  "Roadrunners": ["Saarbr\u00fccker Str. 24, 10405 Berlin", "Prenzlauer Berg"],
   "Subversiv": ["Brunnenstr. 7, 10119 Berlin", "Mitte"],
   "Teepeeland": ["K\u00f6penicker Str. 40, 10179 Berlin", "Mitte"],
   "8mm Bar": ["Alte Sch\u00f6nhauser Stra\u00dfe 177B, 10119 Berlin", "Prenzlauer Berg"],
@@ -8214,7 +8212,7 @@ const VENUES = {
   "Quasimodo": ["Kantstra\u00dfe 12A, 10623 Berlin", "Charlottenburg"],
   "RBB Gro\u00dfer Sendesaal": ["Masurenallee 8-14, 14057 Berlin", "Westend"],
   "Richten25": ["Gerichtstr. 25, 13347 Berlin", "Wedding"],
-  "Roadrunner's": ["Saarbr\u00fccker Str. 24, 10405 Berlin", "Prenzlauer Berg"],
+  "Roadrunners": ["Saarbr\u00fccker Str. 24, 10405 Berlin", "Prenzlauer Berg"], // 28 Dec 2026: duplicate entry "Roadrunner's" removed (same address, same venue)
   "Rxxxxhaus (Kreuzberg)": ["", "Kreuzberg"],
   "Roter Salon": ["Linienstra\u00dfe 227, 10178 Berlin", "Mitte"],
   "Parkb\u00fchne Wuhlheide": ["An der Wuhlheide 187, 12459 Berlin", "K\u00f6penick"],
@@ -8239,7 +8237,6 @@ const VENUES = {
   "Uber Eats Music Hall": ["Uber Platz 2, 10243 Berlin", "Friedrichshain"],
   "ufaFabrik": ["Viktoriastra\u00dfe 10-18, 12105 Berlin", "Tempelhof"],
   "Urban Spree": ["Revaler Str. 99, 10245 Berlin", "Friedrichshain"],
-  "UFA Fabrik": ["Viktoriastr. 10-18, 12105 Berlin", "Tempelhof"],
   "Anagram Space": ["Erlanger Str. 8 (Hinterhof), 12053 Berlin", "Neuk\u00f6lln"],
   "Zaubergarten": ["", ""],
   "Across From Willy Brandt Haus": ["", "Kreuzberg"],
@@ -8373,6 +8370,8 @@ const VENUE_ALIASES = {
   "8MM": "8mm Bar",
   "Lombardo Bar": "Dave Lombardo Bar",
   "Roadrunners Paradise Club": "Roadrunners",
+  "Roadrunner's": "Roadrunners", // 28 Dec 2026: duplicate venue entry removed; alias protects the source spelling
+  "UFA Fabrik": "ufaFabrik", // 28 Dec 2026: duplicate venue entry removed; alias protects the source spelling (canonical = official brand spelling ufafabrik.de)
   "Frannz Club": "Frannz",
 };
 // Normalized lookup + resolver: alias/exact match, stripped suffix, then prefix match
