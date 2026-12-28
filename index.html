@@ -279,6 +279,14 @@
   .evside .playbtn { margin: 0 -.2rem; }
   .evtitle:hover { text-decoration: underline; }
   .evartists { display: block; margin-top: .15rem; }
+  /* Promoter/series subtitle line (Andrea, 28 Dec 2026): when a title splits into promoter/series
+     + artists ("X presents:" or a night/series name before "w/"), the promoter part renders as a
+     SECONDARY line (smaller, gray, normal weight) so the ARTIST line reads as the real title and
+     the promoter can no longer be mistaken for an artist. The inner .evtitle overrides keep the
+     event link working but inherit the secondary look (a { color: inherit } makes the color follow). */
+  .evpromo { display: block; font-size: .78rem; font-weight: 400; color: #737373; }
+  .evpromo .evtitle { font-size: inherit; font-weight: inherit; color: inherit; }
+  body.dark .evpromo { color: #a3a3a3; }
   .meta { font-size: .85rem; color: #737373; margin-top: .15rem; }
   .flags { margin-left: .5rem; }
   /* Venue tags (25 Oct 2026, Andrea request: the cryptpad smoke-free/wheelchair emoji read as decoration
@@ -4888,6 +4896,18 @@ const billSegs = (t) =>
     .split(/[\s]*[\/+&,][\s]*/)
     .map((s) => s.replace(/[^a-z0-9]/g, ""))
     .filter((s) => s.length > 2);
+// Series/night-name detector (Andrea, 28 Dec 2026): shared by the night-split in eventRow and the
+// promoter-strip in artistQuery - a title segment containing one of these words is a NIGHT/SERIES
+// name, not an artist (see the full guards documented at both call sites).
+const NITE_RE = /\b(night|nacht|nights|club|clubs|session|sessions|party|parties|fest|festival|konzert|battle|slam|rave|lounge|edition|gala|ball|tour)\b/i;
+// Night/series split guard, shared logic (returns the artist part of a "Series Night w/ Artist" /
+// "Night with Artist" title, or null when the title is a plain artist bill that must NOT split).
+const nightSplit = (t) => {
+  const wm = String(t || "").match(/^(.+?)\s+(?:w\/|with)\s+(.+)$/i);
+  const key1 = normTitle(wm ? wm[1] : "");
+  return (wm && wm[1].trim().length > 3 && wm[2].trim() && NITE_RE.test(wm[1]) &&
+    !MB_GENRES[key1] && !ARTIST_GENRES[key1] && !/\bwedding\b/i.test(wm[1])) ? wm[2].trim() : null;
+};
 
 // Curated genres for well-known artists/festivals without a genre field
 const ARTIST_GENRES = {
@@ -8433,7 +8453,11 @@ const LISTEN_SERVICES = [
 function artistQuery(e) {
   // Promoter-stripped artist text (same regex + Wedding Present guard as eventRow); falls back to the full title
   const pm = (e.title || "").match(/^(.*\b(?:prsnts|presents?|prsnt|pres\.|pr\u00e4sentiert|presentiert)\b\s*:?\s*)(.+)$/i);
-  const t = (pm && pm[1].trim() && pm[2].trim() && !/\bwedding present\b/i.test(pm[1])) ? pm[2].trim() : (e.title || "");
+  let t = (pm && pm[1].trim() && pm[2].trim() && !/\bwedding present\b/i.test(pm[1])) ? pm[2].trim() : (e.title || "");
+  // Night/series strip (Andrea, 28 Dec 2026): same treatment as the display split - for
+  // "Series Night w/ Artist" the listen search uses the ARTIST part only (nightSplit guards).
+  const ns = nightSplit(t);
+  if (ns) t = ns;
   return encodeURIComponent(t.trim());
 }
 function toggleListen(e, btn) {
@@ -8666,6 +8690,21 @@ function eventRow(e, i) {
   // intentionally does NOT match (\bpresent\b fails inside "presented") - those 2 titles stay unsplit.
   const pm = (e.title || "").match(/^(.*\b(?:prsnts|presents?|prsnt|pres\.|pr\u00e4sentiert|presentiert)\b\s*:?\s*)(.+)$/i);
   if (pm && pm[1].trim() && pm[2].trim() && !/\bwedding present\b/i.test(pm[1])) { tmain = pm[1].trim(); tsub = pm[2].trim(); }
+  // Night/series split (Andrea, 28 Dec 2026): "Series Night w/ Artist" or "Night with Artist" - the
+  // first segment is a NIGHT/SERIES name, not an artist, and gets the same secondary-line treatment
+  // as "presents" promoters. CONSERVATIVE GUARDS, tuned on a full-dataset scan of the 5 " w/ " and
+  // 23 " with " titles (28 Dec 2026): (1) the first segment must contain a series keyword - plain
+  // artist bills like "Nick Cave with Colin Greenwood", "Kids with Buns", "J.A.W with The Womack
+  // Sisters", "Stemeseder-Lillinger w/ Axel Doerner" must NOT split; (2) the first segment must
+  // NOT itself be a known artist (MB_GENRES/ARTIST_GENRES key, normTitle-normalized); (3) the
+  // "presents" split above wins when both patterns are present; (4) lazy match = first " w/ "/" with ".
+  // KNOWN LIMIT (accepted): series names WITHOUT a keyword stay single-line (e.g. "Hoochie Koo w/",
+  // "Krach auf dem Dach w/") - a keywordless heuristic would eat real artist bills.
+  if (!tsub) {
+    const wm = String(e.title || "").match(/^(.+?)\s+(?:w\/|with)\s+(.+)$/i);
+    const ns = nightSplit(e.title);
+    if (ns) { tmain = wm[1].trim(); tsub = ns; }
+  }
   // Per-artist play buttons (20 Oct 2026, Andrea request: every artist of the event gets its own play
   // button next to its name, searching THAT artist only; calendar/link stay in the right .evside cell).
   // Segments are split on the same separators as inferGenre (spaces required around them, so "AC/DC"
@@ -8754,7 +8793,7 @@ function eventRow(e, i) {
     return out;
   };
   const title = tsub
-    ? `${renderArtists(tmain, true)}<span class="evartists">${renderArtists(tsub, false)}</span>`
+    ? `<span class="evpromo">${renderArtists(tmain, true)}</span><span class="evartists">${renderArtists(tsub, false)}</span>`
     : renderArtists(tmain, false);
   const flags = (e.smokeFree || e.wheelchair)
     ? `<span class="flags">${e.smokeFree ? `<span class="tag sf">${esc(T().sfTag)}</span>` : ""}${e.wheelchair ? `<span class="tag wc">${esc(T().wcTag)}</span>` : ""}</span>` : "";
