@@ -172,6 +172,21 @@
   #panel.open { display: block; }
   /* Dark theme: panel frame white, matching the white fill of the active Filters chip (Andrea, 23 Nov 2026). */
   body.dark #panel { border-color: #fff; }
+  /* Filter connector line (Andrea, 28 Dec 2026): with the filters menu open, a small vertical teal
+     line joins the Filters chip to the panel - it starts at the bottom-center of the chip edge and
+     meets the panel's top border, which also turns teal in the SAME family as the #srcLink asterisk
+     in the header caption (#0d9488 light / #2dd4bf dark), so chip + menu read as ONE combined control.
+     #filterLink is a SIBLING of #panel inside .controls (NOT a child of #panel: the panel has
+     overflow-y:auto on mobile and would CLIP the negative-top line - one auto overflow axis makes the
+     other auto too per CSS spec). .controls is position:sticky = positioned ancestor, so the absolute
+     line positions against it. The chip lives in a scrollrow so its x position is dynamic:
+     positionFilterLink() (JS below) measures the live rects and sets top/left/height inline; display
+     is JS-only (none when the menu is closed or the gap collapses). Width 1px = same thickness as
+     the panel border; the line ends exactly AT the panel top border (never past it). */
+  #panel.open { border-color: #0d9488; }
+  body.dark #panel.open { border-color: #2dd4bf; }
+  #filterLink { position: absolute; width: 1px; background: #0d9488; display: none; z-index: 1; }
+  body.dark #filterLink { background: #2dd4bf; }
   /* Filter panel labels darkened for readability (Andrea, 23 Nov 2026: the old grays were too light) */
   .mini-label { font-size: .62rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #404040; margin-bottom: .4rem; }
   /* Dark theme: the explicit light-theme grays above are near-invisible on the dark background -
@@ -590,6 +605,7 @@
         <button class="chip action" id="resetBtn" title="Reset all filters" aria-label="Reset all filters">&#8634; Reset</button>
       </span>
     </div>
+    <span id="filterLink" aria-hidden="true"></span>
     <div id="panel">
       <p class="mini-label" id="lblDistrict">District</p>
       <div class="row"><select id="district" class="chip" style="width:auto"></select></div>
@@ -8898,6 +8914,7 @@ function renderAll() {
     S.district !== "All" || S.priceMin !== "" || S.priceMax !== "" || S.sources.length < 4;
   $("filterBtn").classList.toggle("on", S.showFilters);
   $("filterBtn").classList.toggle("has", panelFiltersActive);
+  positionFilterLink();
   $("dayClear").style.display = S.dayFilter ? "" : "none";
   $("dayClear").title = S.lang === "it" ? "Torna alla data odierna" : S.lang === "de" ? "Zur\u00fcck zum heutigen Datum" : "Back to today";
   $("priceClear").style.display = (S.priceMin !== "" || S.priceMax !== "") ? "" : "none";
@@ -9060,6 +9077,30 @@ $("qrBtn").addEventListener("click", function (ev) {
 });
 $("free").addEventListener("change", (e) => { S.freeOnly = e.target.checked; renderAll(); });
 $("filterBtn").addEventListener("click", () => { $("profilePanel").style.display = "none"; S.showFilters = !S.showFilters; renderAll(); });
+// Connector line Filters-chip -> #panel (Andrea, 28 Dec 2026): vertical 1px teal line (same
+// thickness as the panel border) from the chip's bottom-center to the panel's top border - it
+// ends exactly AT the border, never past it. The chip sits in a horizontal scrollrow, so the
+// line is positioned by measuring both rects (gap = distance chip-bottom -> panel-top, clamped
+// inside the panel width). Recomputed on every render, on resize and on scroll (the controls row is
+// sticky, so the gap can change while scrolling with the menu open). Hoisted function, called in renderAll.
+function positionFilterLink() {
+  var p = $("panel"), b = $("filterBtn"), l = $("filterLink"), c = document.querySelector(".controls");
+  if (!p.classList.contains("open")) { l.style.display = "none"; return; }
+  var pr = p.getBoundingClientRect(), br = b.getBoundingClientRect(), cr = c.getBoundingClientRect();
+  var gap = pr.top - br.bottom;
+  if (gap < 1) { l.style.display = "none"; return; }
+  l.style.display = "block";
+  /* EXACT sub-pixel values, NO rounding anywhere (Andrea, 28 Dec 2026: Math.ceil on height and
+     Math.round on top made the line overshoot the panel top border by a fraction of a px on
+     fractional layout coordinates - zoom/dpr scaling makes them the norm). The chip bottom, the
+     panel top border and the line now share the exact same fractional edges: height = gap ends
+     EXACTLY at pr.top, top starts EXACTLY at br.bottom. */
+  l.style.top = (br.bottom - cr.top) + "px";
+  l.style.height = gap + "px";
+  l.style.left = ((br.left + br.right) / 2 - cr.left - .5) + "px";
+}
+window.addEventListener("resize", positionFilterLink);
+window.addEventListener("scroll", positionFilterLink, { passive: true });
 $("pmin").addEventListener("input", (e) => { S.priceMin = e.target.value; renderAll(); });
 $("pmax").addEventListener("input", (e) => { S.priceMax = e.target.value; renderAll(); });
 $("priceClear").addEventListener("click", () => { S.priceMin = ""; S.priceMax = ""; $("pmin").value = ""; $("pmax").value = ""; renderAll(); });
