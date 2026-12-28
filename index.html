@@ -263,7 +263,19 @@
   /* Artist name + play button stay TOGETHER on one line (20 Oct 2026, Andrea report: the play dropped to
      the next line when the artist name ended at the line edge, e.g. Daniela Huerta / Elektrokohle):
      inline-block + nowrap makes the pair wrap as one unit - if they don't fit, BOTH move to the next line */
-  .evart { display: inline-block; max-width: 100%; overflow-wrap: break-word; } .evsep { opacity: .75; }
+  .evart { display: inline-block; max-width: 100%; overflow-wrap: break-word; }
+  /* ONE secondary formatting for ALL non-artist title text (Andrea, 28 Dec 2026: uniformity request -
+     "gli artisti individuati rimangono come sono e il resto che non e' nome artista usi UNA SOLA
+     altra formattazione"). Before, the promoter/series line (.evpromo) and the inline tour/series/
+     separator fragments (.evsep) had DIFFERENT looks (gray small line vs same-size faded text).
+     ONE style now for both: smaller (.78rem), normal weight, gray. Artist names keep the .evtitle
+     look. catColor conflict note: evsep/evpromo only render in Music rows (col = "" - Music has no
+     CAT_COLORS entry on purpose), so the inline category color never fights the gray. */
+  .evsep, .evpromo { font-size: .78rem; font-weight: 400; color: #737373; }
+  .evsep { line-height: 1.15; }
+  .evpromo { display: block; }
+  .evpromo .evtitle { font-size: inherit; font-weight: inherit; color: inherit; }
+  body.dark .evsep, body.dark .evpromo { color: #a3a3a3; }
   /* Inline per-artist play button: smaller halo than the old evside one, tuned for text lines */
   .aply { padding: .2rem .28rem; margin: 0; font-size: .85rem; }
   /* Name+play-button pair (24 Oct 2026, Andrea report: the play button STILL dropped alone to the next
@@ -279,14 +291,8 @@
   .evside .playbtn { margin: 0 -.2rem; }
   .evtitle:hover { text-decoration: underline; }
   .evartists { display: block; margin-top: .15rem; }
-  /* Promoter/series subtitle line (Andrea, 28 Dec 2026): when a title splits into promoter/series
-     + artists ("X presents:" or a night/series name before "w/"), the promoter part renders as a
-     SECONDARY line (smaller, gray, normal weight) so the ARTIST line reads as the real title and
-     the promoter can no longer be mistaken for an artist. The inner .evtitle overrides keep the
-     event link working but inherit the secondary look (a { color: inherit } makes the color follow). */
-  .evpromo { display: block; font-size: .78rem; font-weight: 400; color: #737373; }
-  .evpromo .evtitle { font-size: inherit; font-weight: inherit; color: inherit; }
-  body.dark .evpromo { color: #a3a3a3; }
+  /* (The promoter/series subtitle style MOVED UP, merged with .evsep into ONE secondary formatting
+     block at the .evart/.evsep rules above - Andrea, 28 Dec 2026 uniformity request. Nothing here. */
   .meta { font-size: .85rem; color: #737373; margin-top: .15rem; }
   .flags { margin-left: .5rem; }
   /* Venue tags (25 Oct 2026, Andrea request: the cryptpad smoke-free/wheelchair emoji read as decoration
