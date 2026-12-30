@@ -1,8 +1,16 @@
 # Postponement / cancellation sweep
 
-Run: 2026-12-28T18:00:33.744Z | window: next 14 days | checked: 16 linked events | not checked (no link): 74
+Run: 2026-12-30T15:27:48.929Z | window: next 14 days | checked: 16 linked events | not checked (no link): 71
 
-4 alert(s) - verify each on the official page before changing data:
+6 alert(s) - verify each on the official page before changing data:
+
+- **2026-12-30 - Berliner Philharmoniker + Kirill Petrenko** @Philharmonie  
+  https://www.berliner-philharmoniker.de/konzerte/kalender/57080/
+  - [http-403] page unreachable
+
+- **2026-12-31 - Berliner Philharmoniker + Kirill Petrenko** @Philharmonie  
+  https://www.berliner-philharmoniker.de/konzerte/kalender/57080/
+  - [http-403] page unreachable
 
 - **2027-01-09 - Chamber of Wonders: Photographs from the Darkroom** @C/O Berlin  
   https://co-berlin.org/program/calendar
