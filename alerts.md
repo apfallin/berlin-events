@@ -1,16 +1,12 @@
 # Postponement / cancellation sweep
 
-Run: 2026-12-30T15:27:48.929Z | window: next 14 days | checked: 16 linked events | not checked (no link): 71
+Run: 2027-01-01T15:57:21.482Z | window: next 14 days | checked: 17 linked events | not checked (no link): 85
 
-6 alert(s) - verify each on the official page before changing data:
+7 alert(s) - verify each on the official page before changing data:
 
-- **2026-12-30 - Berliner Philharmoniker + Kirill Petrenko** @Philharmonie  
-  https://www.berliner-philharmoniker.de/konzerte/kalender/57080/
-  - [http-403] page unreachable
-
-- **2026-12-31 - Berliner Philharmoniker + Kirill Petrenko** @Philharmonie  
-  https://www.berliner-philharmoniker.de/konzerte/kalender/57080/
-  - [http-403] page unreachable
+- **2027-01-07 - Champions Slam - Poetry Slam Stars** @Kammermusiksaal (Philharmonie)  
+  https://www.berlin.de/tickets/vermischtes/champions-slam-poetry-slam-stars-in-der-philharmonie/2027-01-07-champions-slam-poetry-slam-stars-6c935966-5b80-44be-9faf-fd41ef6a3b6b/
+  - [http-429] page unreachable
 
 - **2027-01-09 - Chamber of Wonders: Photographs from the Darkroom** @C/O Berlin  
   https://co-berlin.org/program/calendar
@@ -27,5 +23,13 @@ Run: 2026-12-30T15:27:48.929Z | window: next 14 days | checked: 16 linked events
 - **2027-01-11 - U.D.O. / Striker** @Huxleys  
   https://huxleysneuewelt.de/event/2027-01-11-u-d-o
   - [title-not-found] event title not on its own event page (removed or renamed?)
+
+- **2027-01-14 - Tonique & Man** @Kantine am Berghain  
+  https://www.berlin.de/en/tickets/rock-pop/tonique-man/2027-01-14-tonique-man-c10
+  - [http-410] page unreachable
+
+- **2027-01-14 - OVE** @Kulturhaus Insel  
+  https://www.berlin.de/en/tickets/rock-pop/ove/2027-01-14-ove-3-4-love-album-release
+  - [http-410] page unreachable
 
 (keyword = reschedule/cancellation wording near the event title; title-not-found can be a JS-rendered page; always verify manually)
