@@ -9115,9 +9115,11 @@ function renderAll() {
   $("panel").classList.toggle("open", S.showFilters);  $("filterBtn").textContent = T().filters + " " + (S.showFilters ? "\u25b4" : "\u25be");
   $("filterBtn").insertAdjacentHTML("beforeend", '<span class="hintdot" style="display:' + ((S.showFilters && (S.genre !== "All" || S.subGenre !== "All")) ? "" : "none") + '"></span>');
   // Filters-chip state (Andrea, 23 Nov 2026): "on" = menu OPEN (the pill); "has" = PANEL filters are
-  // ACTIVE (genre, subgenre, free, access, district, price, sources) - with the menu closed the chip
+  // ACTIVE (genre, subgenre, free, access, district, price, sources, archive) - with the menu closed the chip
   // keeps the indigo accent so the user always sees that filters are narrowing the list.
-  const panelFiltersActive = S.genre !== "All" || S.subGenre !== "All" || S.freeOnly || S.accessOnly ||
+  // Archive added to "has" (2 Jan 2027, Andrea report: activating Archive from the panel left the Filters
+  // chip in the idle state unlike every other panel filter).
+  const panelFiltersActive = S.view === "archive" || S.genre !== "All" || S.subGenre !== "All" || S.freeOnly || S.accessOnly ||
     S.district !== "All" || S.priceMin !== "" || S.priceMax !== "" || S.sources.length < 4;
   $("filterBtn").classList.toggle("on", S.showFilters);
   $("filterBtn").classList.toggle("has", panelFiltersActive);
